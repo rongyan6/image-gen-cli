@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "image-gen": "./bin/image-gen.js"
+    "image-gen": "bin/image-gen.js"
   },
   "engines": {
     "node": ">=18.0.0"
