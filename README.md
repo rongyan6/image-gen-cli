@@ -13,13 +13,13 @@
 ### 方式一：npx 一键运行（无需安装）
 
 ```bash
-npx @rongyan/image-gen-cli "a beautiful sunset"
+npx @rongyan/image-gen-cli@latest "a beautiful sunset"
 ```
 
 ### 方式二：全局安装
 
 ```bash
-npm install -g @rongyan/image-gen-cli
+npm install -g @rongyan/image-gen-cli@latest
 ```
 
 安装后使用 `image-gen` 命令：
