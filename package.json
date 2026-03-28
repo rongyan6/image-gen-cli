@@ -1,0 +1,31 @@
+{
+  "name": "@rongyan/image-gen-cli",
+  "version": "1.0.0",
+  "description": "适配多个模型厂商的图片生成命令行工具",
+  "author": "rongyan",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "image-gen": "./bin/image-gen.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "keywords": [
+    "image-generation",
+    "ai",
+    "cli",
+    "minimax",
+    "text-to-image"
+  ],
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "inquirer": "^9.3.7",
+    "ora": "^8.1.1"
+  }
+}
