@@ -1,6 +1,6 @@
 {
   "name": "@rongyan/image-gen-cli",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "适配多个模型厂商的图片生成命令行工具",
   "author": "rongyan",
   "license": "MIT",

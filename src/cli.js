@@ -23,8 +23,10 @@ export function run() {
     .option('-o, --output <path>', '输出路径（目录或完整文件路径）')
     .option('-r, --aspect-ratio <ratio>', `宽高比 (${ASPECT_RATIOS.join(', ')})`, '1:1')
     .option('-m, --model <model>', '模型名称（minimax 默认: image-01）')
+    .option('-W, --width <px>', '图片宽度（像素，需为 8 的倍数，范围 512-2048，仅 image-01）', parseInt)
+    .option('-H, --height <px>', '图片高度（像素，需为 8 的倍数，范围 512-2048，仅 image-01）', parseInt)
     .action(async (prompt, options) => {
-      const { provider, output, aspectRatio, model } = options;
+      const { provider, output, aspectRatio, model, width, height } = options;
 
       if (!SUPPORTED_PROVIDERS.includes(provider)) {
         console.error(chalk.red(`✗ 不支持的 provider: ${provider}`));
@@ -37,6 +39,20 @@ export function run() {
         console.error(chalk.gray('  用法: image-gen "a beautiful sunset"'));
         program.help();
         process.exit(1);
+      }
+
+      if ((width && !height) || (!width && height)) {
+        console.error(chalk.red('✗ --width 和 --height 需同时设置'));
+        process.exit(1);
+      }
+
+      if (width && height) {
+        for (const [name, val] of [['--width', width], ['--height', height]]) {
+          if (val < 512 || val > 2048 || val % 8 !== 0) {
+            console.error(chalk.red(`✗ ${name} 必须在 512-2048 范围内且为 8 的倍数`));
+            process.exit(1);
+          }
+        }
       }
 
       let providerConfig;
@@ -60,6 +76,8 @@ export function run() {
             prompt,
             aspectRatio,
             model,
+            width,
+            height,
           });
         }
 

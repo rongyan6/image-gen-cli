@@ -1,13 +1,19 @@
 const API_URL = 'https://api.minimaxi.com/v1/image_generation';
 const DEFAULT_MODEL = 'image-01';
 
-export async function generateImage({ apiKey, prompt, aspectRatio, model }) {
+export async function generateImage({ apiKey, prompt, aspectRatio, model, width, height }) {
   const body = {
     model: model || DEFAULT_MODEL,
     prompt,
-    aspect_ratio: aspectRatio || '1:1',
     response_format: 'base64',
   };
+
+  if (width && height) {
+    body.width = width;
+    body.height = height;
+  } else {
+    body.aspect_ratio = aspectRatio || '1:1';
+  }
 
   const res = await fetch(API_URL, {
     method: 'POST',
